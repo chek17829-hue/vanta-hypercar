@@ -1,0 +1,66 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   VANTA — global base. Minimalist-luxury, vantablack ground.
+   The R3F canvas sits fixed behind the scrolling DOM content.
+   ============================================================ */
+:root {
+  color-scheme: dark;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  background: #050506;
+  color: #f3f4f6;
+  font-family: 'Sora', system-ui, sans-serif;
+  font-weight: 300;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Lenis smooth-scroll recommended styles */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+::selection {
+  background: #ff5e2b;
+  color: #050506;
+}
+
+/* utility text styles used across the app */
+.u-mono {
+  font-family: 'Space Mono', monospace;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.u-display {
+  font-family: 'Bodoni Moda', serif;
+}
+
+/* hide native cursor on desktop; we draw our own */
+@media (hover: hover) and (pointer: fine) {
+  body {
+    cursor: none;
+  }
+}
+
+canvas {
+  display: block;
+  touch-action: pan-y;
+}
